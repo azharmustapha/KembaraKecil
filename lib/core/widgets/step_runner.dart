@@ -8,7 +8,8 @@ import '../services/app_state.dart';
 /// Plays an activity's narrated steps in order. A step with seconds == 0 waits
 /// for [advance] (the parent's "Dah Jumpa!" tap); others advance on a timer.
 class StepRunner extends ChangeNotifier {
-  StepRunner(this.app, this.steps);
+  StepRunner(this.app, this.steps, {this.finishChime = true});
+  final bool finishChime;
   final AppState app;
   final List<ActivityStep> steps;
 
@@ -34,7 +35,7 @@ class StepRunner extends ChangeNotifier {
       finished = true;
       index = steps.length;
       notifyListeners();
-      app.audio.playOnce('assets/audio/ambient/chime.wav');
+      if (finishChime) app.audio.playOnce('assets/audio/ambient/chime.wav');
       return;
     }
     index = i;

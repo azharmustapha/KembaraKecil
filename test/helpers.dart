@@ -17,19 +17,30 @@ class FakeMic implements MicListener {
   Future<Stream<double>> start() async => controller.stream;
   @override
   Future<void> stop() async => stopped = true;
+  int resumed = 0;
+  @override
+  Future<void> resume() async => resumed++;
 }
 
-Future<AppState> makeState({bool withChild = true, FakeMic? mic, int birthYear = 2023}) async {
+/// Today in tests is 9 Dec 2026. A child born March 2023 is 3 (band 2–3).
+/// With [pick] the app is signed in and the child chosen, as after the
+/// welcome and "who is playing" screens.
+Future<AppState> makeState({bool withChild = true, FakeMic? mic, int birthYear = 2023, bool pick = true}) async {
   final storage = MemoryStorage();
+  final child = ChildProfile(id: 'c1', nickname: 'Aisyah', birthYear: birthYear, birthMonth: 3);
   if (withChild) {
-    await storage.setProfiles([ChildProfile(id: 'c1', nickname: 'Aisyah', birthYear: birthYear, birthMonth: 3)]);
-    await storage.setActiveProfileId('c1');
+    await storage.setProfiles([child]);
   }
   final m = mic ?? FakeMic();
-  return AppState(
+  final state = AppState(
     storage: storage,
     audio: SilentAudioService(),
     micFactory: () => m,
     clock: () => DateTime(2026, 12, 9),
   );
+  if (withChild && pick) {
+    state.signIn();
+    await state.choose(child);
+  }
+  return state;
 }

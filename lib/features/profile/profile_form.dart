@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/constants/theme.dart';
 import '../../core/i18n/strings.dart';
+import '../../core/models/child_profile.dart';
 import '../../core/services/app_state.dart';
 
 /// Create a child profile: nickname and birth month only.
@@ -15,6 +17,7 @@ class _ProfileFormState extends State<ProfileForm> {
   final _name = TextEditingController();
   late int _year;
   late int _month;
+  int _avatar = 0;
   String? _nameError;
   String? _dateError;
 
@@ -34,7 +37,7 @@ class _ProfileFormState extends State<ProfileForm> {
       _dateError = (_year > now.year || (_year == now.year && _month > now.month)) ? app.s.birthError : null;
     });
     if (_nameError != null || _dateError != null) return;
-    await app.addProfile(_name.text, _year, _month);
+    await app.addProfile(_name.text, _year, _month, avatar: _avatar);
     widget.onSaved?.call();
   }
 
@@ -47,6 +50,32 @@ class _ProfileFormState extends State<ProfileForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Text(s.pickAvatar, style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (i, e) in ChildProfile.avatars.indexed)
+              GestureDetector(
+                key: Key('avatar-$i'),
+                onTap: () => setState(() => _avatar = i),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 56,
+                  height: 56,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: i == _avatar ? KK.terracotta.withValues(alpha: 0.25) : Colors.white70,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: i == _avatar ? KK.terracotta : Colors.transparent, width: 3),
+                  ),
+                  child: Text(e, style: const TextStyle(fontSize: 30)),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
         TextField(
           key: const Key('nickname'),
           controller: _name,
@@ -84,36 +113,6 @@ class _ProfileFormState extends State<ProfileForm> {
         const SizedBox(height: 24),
         FilledButton(key: const Key('save-profile'), onPressed: _save, child: Text(s.save)),
       ],
-    );
-  }
-}
-
-class OnboardingScreen extends StatelessWidget {
-  const OnboardingScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final app = AppScope.of(context);
-    final s = app.s;
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
-          children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: OutlinedButton(onPressed: app.toggleLanguage, child: Text(s.switchLang)),
-            ),
-            const SizedBox(height: 12),
-            Text(s.appName, style: Theme.of(context).textTheme.headlineMedium),
-            Text(s.tagline),
-            const SizedBox(height: 32),
-            Text(s.newProfile, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 12),
-            const ProfileForm(),
-          ],
-        ),
-      ),
     );
   }
 }

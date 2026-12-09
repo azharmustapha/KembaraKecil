@@ -2,7 +2,7 @@ name: Build Android APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
   workflow_dispatch:
 
 permissions:
@@ -22,6 +22,19 @@ jobs:
           flutter-version: '3.50.2'
           channel: stable
       - run: flutter pub get
+      - name: Restore recorded narrator voice
+        uses: actions/cache@v4
+        with:
+          path: assets/audio/voice
+          key: voice-${{ vars.ELEVENLABS_VOICE_ID }}-${{ hashFiles('lib/core/i18n/voice.dart', 'lib/core/models/activities.dart') }}
+          restore-keys: voice-${{ vars.ELEVENLABS_VOICE_ID }}-
+      - name: Make Bahasa Melayu narrator voice with ElevenLabs (only if the key is set)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+        run: |
+          dart run tool/voice_manifest.dart > voice.json
+          python3 tool/gen_voice.py voice.json
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --release

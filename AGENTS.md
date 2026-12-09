@@ -15,6 +15,9 @@ Everything under `archive/` belongs to an abandoned idea (a family outing finder
 | 9 Dec 2026 | The product is the sensory co-play app in the dossier, not an outing finder. |
 | 9 Dec 2026 | Child profiles store age from 0. First-release activities target age 2 and up, as in the dossier. Baby (0–2) activities come in phase 2, after the beta. |
 | 9 Dec 2026 | Use temporary narrator voices for now. Final BM and EN narration will replace them. |
+| 9 Dec 2026 | Beta 1: a welcome screen with no accounts, then "who is playing"; the dashboard and activity list follow the child's age band (0–2, 2–3, 4–5, 6+). Up to 3 child profiles during the beta. |
+| 9 Dec 2026 | Beta 1: children collect an appreciation token per finished activity, shown on the dashboard; finishing a set shows praise with confetti. Sets have levels (e.g. 1, 2, then 3 candles). The owner asked for a brighter, more attractive look than the earth-tone dossier palette. |
+| 9 Dec 2026 | Bahasa Melayu is the default language for the beta (EN stays in the parent zone). Narration may use ElevenLabs: lines are generated in GitHub Actions when the `ELEVENLABS_API_KEY` secret is set, otherwise the phone's TTS speaks. |
 | 9 Dec 2026 | Build order: foundation, then the 8 free activities, then an Android APK for the owner to try. Supabase, RevenueCat and FPX/DuitNow/TNG payments come after, when the owner provides accounts and keys. |
 
 ## Product principles

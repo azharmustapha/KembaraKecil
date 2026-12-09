@@ -4,6 +4,7 @@ import '../constants/theme.dart';
 import '../models/activities.dart';
 import '../services/app_state.dart';
 import 'activity_frame.dart';
+import 'celebration.dart';
 import 'step_runner.dart';
 
 /// A narrated, step-by-step physical activity. The screen sleeps during
@@ -24,7 +25,7 @@ class _GuidedActivityState extends State<GuidedActivity> {
 
   void _start() {
     final app = AppScope.of(context);
-    final r = StepRunner(app, widget.activity.steps)..addListener(_onStep);
+    final r = StepRunner(app, widget.activity.steps, finishChime: false)..addListener(_onStep);
     setState(() => _runner = r);
     r.start();
     if (widget.rhythmAsset != null) {
@@ -37,11 +38,26 @@ class _GuidedActivityState extends State<GuidedActivity> {
   late final _audio = AppScope.of(context).audio;
 
   void _onStep() {
-    if (_runner!.finished && _rhythmOn) {
+    final r = _runner!;
+    if (r.finished && _rhythmOn) {
       _rhythmOn = false;
       _audio.stopLoop().catchError((_) {});
     }
     setState(() {});
+    if (r.finished && !_celebrated) {
+      _celebrated = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) completeActivity(context, widget.activity, onAgain: _again);
+      });
+    }
+  }
+
+  bool _celebrated = false;
+
+  void _again() {
+    _runner?.dispose();
+    _celebrated = false;
+    _start();
   }
 
   @override

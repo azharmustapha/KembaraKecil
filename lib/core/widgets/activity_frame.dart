@@ -114,3 +114,25 @@ class BigBottomButton extends StatelessWidget {
     );
   }
 }
+
+/// Level progress as dots: filled for done and current levels.
+class LevelDots extends StatelessWidget {
+  const LevelDots({super.key, required this.level, required this.levels});
+  final int level;
+  final int levels;
+
+  @override
+  Widget build(BuildContext context) {
+    if (levels <= 1) return const SizedBox.shrink();
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 1; i <= levels; i++)
+          Padding(
+            padding: const EdgeInsets.all(4),
+            child: Text(i < level ? '⭐' : (i == level ? '🌟' : '⚪'), style: const TextStyle(fontSize: 26)),
+          ),
+      ],
+    );
+  }
+}

@@ -52,11 +52,27 @@ mixin MicGame<T extends StatefulWidget> on State<T> {
         }
         return;
       }
-      if (phase == MicPhase.playing) {
+      if (phase == MicPhase.playing && !micMuted) {
         level = db;
         onLevel(db, at);
       }
     });
+  }
+
+  /// True while the narrator talks, so the phone's own speaker is not heard
+  /// as a blow or a voice.
+  bool micMuted = false;
+
+  /// Speaks [text] with the microphone ignored, then listens again.
+  Future<void> sayMuted(String text) async {
+    micMuted = true;
+    try {
+      await AppScope.of(context).audio.say(text);
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    } finally {
+      micMuted = false;
+    }
+    await _mic?.resume();
   }
 
   Future<void> stopMic() async {

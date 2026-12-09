@@ -1,10 +1,15 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 
-/// Narration and ambient sound. Narration is TEMPORARY: it uses the phone's
-/// text-to-speech until recorded BM/EN narrators replace it (assets/TEMPORARY.md).
+import '../i18n/voice.dart';
+
+/// Narration and ambient sound. A line is played from a recorded file in
+/// `assets/audio/voice/LANG/KEY.mp3` when the build has one (made with
+/// ElevenLabs by tool/gen_voice.py); otherwise the phone's text-to-speech
+/// speaks it (TEMPORARY, see assets/TEMPORARY.md).
 abstract class AudioService {
   void setLanguage(String lang);
   Future<void> say(String text);
@@ -19,6 +24,8 @@ class DeviceAudioService implements AudioService {
   final FlutterTts _tts = FlutterTts();
   final AudioPlayer _loop = AudioPlayer();
   final AudioPlayer _fx = AudioPlayer();
+  final AudioPlayer _voice = AudioPlayer();
+  Set<String>? _recorded;
   bool _ready = false;
   String _lang = 'ms';
 
@@ -50,9 +57,32 @@ class DeviceAudioService implements AudioService {
     }
   }
 
+  Future<Set<String>> _recordedLines() async {
+    if (_recorded != null) return _recorded!;
+    try {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      _recorded = manifest.listAssets().where((a) => a.startsWith('assets/audio/voice/')).toSet();
+    } catch (_) {
+      _recorded = {};
+    }
+    return _recorded!;
+  }
+
   @override
   Future<void> say(String text) async {
+    final file = 'assets/audio/voice/$_lang/${voiceKey(text)}.mp3';
     try {
+      if ((await _recordedLines()).contains(file)) {
+        await _tts.stop();
+        await _voice.setAsset(file);
+        await _voice.play(); // completes when the line ends
+        return;
+      }
+    } catch (_) {
+      // Fall through to text-to-speech.
+    }
+    try {
+      await _voice.stop();
       await _init();
       await _applyLanguage();
       await _tts.stop();
@@ -66,6 +96,7 @@ class DeviceAudioService implements AudioService {
   Future<void> stopSpeaking() async {
     try {
       await _tts.stop();
+      await _voice.stop();
     } catch (_) {}
   }
 

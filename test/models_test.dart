@@ -44,12 +44,12 @@ void main() {
   });
 
   group('Activity matrix', () {
-    test('8 free activities, 2 per module, as in the dossier', () {
-      final free = activities.where((a) => a.free).toList();
-      expect(free, hasLength(8));
-      for (final m in ActivityModule.values) {
-        expect(free.where((a) => a.module == m), hasLength(2), reason: '$m');
-      }
+    test('the dossier\'s 8 free and 16 premium activities, plus 6 beta 1 additions', () {
+      final free = activities.where((a) => a.free).map((a) => a.id).toSet();
+      expect(free, containsAll(['tiup-lilin', 'burung-hantu', 'kapas-lembut', 'logam-sejuk',
+          'lompat-katak', 'bangau-satu-kaki', 'hidu-bunga', 'hujan-atap-zink']));
+      expect(free, containsAll(['cari-warna', 'cari-bentuk', 'lukis-titik', 'pop-belon', 'padan-bayang', 'kad-memori']));
+      expect(free, hasLength(14));
       expect(activities.where((a) => !a.free), hasLength(16));
     });
 
