@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/theme.dart';
 import '../../core/models/activities.dart';
 import '../../core/services/app_state.dart';
+import '../../core/i18n/voice.dart';
 import '../../core/widgets/activity_frame.dart';
+import '../../core/widgets/celebration.dart';
 
 /// Nafas Hidu Bunga, Tiup Sup: a leaf grows while breathing in (3 s) and
 /// shrinks while breathing out (4 s), for six slow breaths.
@@ -40,11 +42,11 @@ class _BreathingActivityState extends State<BreathingActivity> with SingleTicker
         _cycle = i + 1;
         _inhaling = true;
       });
-      if (i < 2) app.audio.say(app.s.inhale);
+      if (i < 2) app.audio.say(V.inhale.of(app.lang));
       await _leaf.animateTo(1, duration: BreathingActivity.inhale, curve: Curves.easeInOut);
       if (!mounted || !_running) return;
       setState(() => _inhaling = false);
-      if (i < 2) app.audio.say(app.s.exhale);
+      if (i < 2) app.audio.say(V.exhale.of(app.lang));
       await _leaf.animateTo(0.45, duration: BreathingActivity.exhale, curve: Curves.easeInOut);
     }
     if (!mounted) return;
@@ -52,7 +54,8 @@ class _BreathingActivityState extends State<BreathingActivity> with SingleTicker
       _running = false;
       _done = true;
     });
-    app.audio.say(app.lang == 'en' ? 'Calm and still. Well done.' : 'Tenang dan damai. Hebat.');
+    await app.audio.say(V.calmDone.of(app.lang));
+    if (mounted) await completeActivity(context, widget.activity, onAgain: () => unawaited(_run()));
   }
 
   @override

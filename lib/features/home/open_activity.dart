@@ -7,6 +7,10 @@ import '../calm_mode/breathing_activity.dart';
 import '../calm_mode/rain_activity.dart';
 import '../oral_motor/candle_activity.dart';
 import '../oral_motor/owl_activity.dart';
+import '../play/balloon_activity.dart';
+import '../play/memory_activity.dart';
+import '../play/shadow_activity.dart';
+import '../play/trace_activity.dart';
 
 Widget activityScreen(Activity a) => switch (a.kind) {
       ActivityKind.candle => CandleActivity(activity: a),
@@ -19,6 +23,10 @@ Widget activityScreen(Activity a) => switch (a.kind) {
         ),
       ActivityKind.breathing => BreathingActivity(activity: a),
       ActivityKind.rain => RainActivity(activity: a),
+      ActivityKind.trace => TraceActivity(activity: a),
+      ActivityKind.balloons => BalloonActivity(activity: a),
+      ActivityKind.shadow => ShadowActivity(activity: a),
+      ActivityKind.memory => MemoryActivity(activity: a),
       ActivityKind.locked => const SizedBox.shrink(),
     };
 

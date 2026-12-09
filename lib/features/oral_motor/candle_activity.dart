@@ -6,10 +6,13 @@ import '../../core/constants/theme.dart';
 import '../../core/models/activities.dart';
 import '../../core/services/app_state.dart';
 import '../../core/utils/level_detectors.dart';
+import '../../core/i18n/voice.dart';
 import '../../core/widgets/activity_frame.dart';
+import '../../core/widgets/celebration.dart';
 import 'mic_game.dart';
 
-/// Tiup Lilin Hari Jadi: a short strong puff blows out a watercolour candle.
+/// Tiup Lilin Hari Jadi: three rounds with 1, 2, then 3 candles. Each short
+/// strong puff blows out one candle.
 class CandleActivity extends StatefulWidget {
   const CandleActivity({super.key, required this.activity});
   final Activity activity;
@@ -20,16 +23,20 @@ class CandleActivity extends StatefulWidget {
 class _CandleActivityState extends State<CandleActivity> with MicGame {
   BlowDetector? _detector;
   double _flicker = 0;
-  int _candlesOut = 0;
+  int _level = 1;
+  int _lit = 1;
+  bool _spoke = false;
+  Duration _quietUntil = Duration.zero;
+
+  int get _levels => widget.activity.levels;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (phase == MicPhase.asking && _candlesOut == 0) {
+    if (!_spoke) {
+      _spoke = true;
       final app = AppScope.of(context);
-      app.audio.say(app.lang == 'en'
-          ? "It's a birthday! Take a deep breath and blow out the candle."
-          : 'Hari jadi! Tarik nafas dalam-dalam dan tiup lilin ini.');
+      app.audio.say(V.candleIntro.of(app.lang));
     }
   }
 
@@ -39,25 +46,53 @@ class _CandleActivityState extends State<CandleActivity> with MicGame {
   @override
   void onLevel(double dbfs, Duration at) {
     final d = _detector!;
-    final won = d.add(dbfs, at);
+    if (at < _quietUntil) return; // let one puff finish before the next candle
+    final blown = d.add(dbfs, at);
     setState(() => _flicker = d.strength(dbfs));
-    if (won) {
-      setState(() {
-        phase = MicPhase.won;
-        _candlesOut++;
-      });
+    if (!blown) return;
+    d.reset();
+    _quietUntil = at + const Duration(milliseconds: 600);
+    final app = AppScope.of(context);
+    setState(() {
+      _lit--;
+      _flicker = 0;
+    });
+    if (_lit > 0) {
+      app.audio.say(V.candleOut.of(app.lang));
+      return;
+    }
+    setState(() => phase = MicPhase.won);
+    _roundDone();
+  }
+
+  Future<void> _roundDone() async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    if (_level < _levels) {
+      await celebrateLevel(context, nextLevel: _level + 1, levels: _levels);
+      if (!mounted) return;
       final app = AppScope.of(context);
-      app.audio.playOnce('assets/audio/ambient/chime.wav');
-      app.audio.say(app.lang == 'en' ? 'Whoosh! Well done! Happy birthday!' : 'Fuhh! Hebat! Selamat hari jadi!');
+      setState(() {
+        _level++;
+        _lit = _level;
+        phase = MicPhase.playing;
+      });
+      app.audio.say((_level == 2 ? V.candle2 : V.candle3).of(app.lang));
+    } else {
+      await completeActivity(context, widget.activity, onAgain: _restart);
     }
   }
 
-  void _relight() {
+  void _restart() {
     _detector?.reset();
+    final app = AppScope.of(context);
     setState(() {
-      phase = MicPhase.playing;
+      _level = 1;
+      _lit = 1;
       _flicker = 0;
+      phase = MicPhase.playing;
     });
+    app.audio.say(V.candleIntro.of(app.lang));
   }
 
   @override
@@ -66,16 +101,20 @@ class _CandleActivityState extends State<CandleActivity> with MicGame {
     final out = phase == MicPhase.won;
     return ActivityFrame(
       activity: widget.activity,
-      bottom: out
-          ? BigBottomButton(label: s.again, icon: Icons.refresh_rounded, onPressed: _relight)
-          : null,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          LevelDots(level: _level, levels: _levels),
+          Text(s.level(_level, _levels), key: const Key('level-label')),
           Expanded(
             child: CustomPaint(
               key: const Key('candle'),
-              painter: _CandlePainter(flicker: _flicker, out: out, progress: _detector?.progress ?? 0),
+              painter: _CandlePainter(
+                candles: _level,
+                lit: _lit,
+                flicker: _flicker,
+                progress: _detector?.progress ?? 0,
+              ),
               child: const SizedBox.expand(),
             ),
           ),
@@ -92,10 +131,13 @@ class _CandleActivityState extends State<CandleActivity> with MicGame {
 }
 
 class _CandlePainter extends CustomPainter {
-  _CandlePainter({required this.flicker, required this.out, required this.progress});
+  _CandlePainter({required this.candles, required this.lit, required this.flicker, required this.progress});
+  final int candles;
+  final int lit;
   final double flicker;
-  final bool out;
   final double progress;
+
+  static const _colors = [KK.sage, Color(0xFF7FA7E8), Color(0xFFF49AB4)];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -103,44 +145,53 @@ class _CandlePainter extends CustomPainter {
     final base = size.height * 0.85;
     // cake
     final cake = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: Offset(cx, base), width: size.width * 0.7, height: size.height * 0.22),
+      Rect.fromCenter(center: Offset(cx, base), width: size.width * 0.8, height: size.height * 0.22),
       const Radius.circular(24),
     );
     canvas.drawRRect(cake, Paint()..color = const Color(0xFFE9C9B4));
     canvas.drawRRect(cake.deflate(10), Paint()..color = const Color(0xFFF2DCCB));
-    // candle
-    final ch = size.height * 0.28;
-    final candle = Rect.fromLTWH(cx - 14, base - size.height * 0.11 - ch, 28, ch);
-    canvas.drawRRect(RRect.fromRectAndRadius(candle, const Radius.circular(8)), Paint()..color = KK.sage);
-    // wick
-    final top = Offset(cx, candle.top);
-    canvas.drawLine(top, top.translate(0, -12), Paint()..color = KK.bark..strokeWidth = 3);
-    if (out) {
-      final smoke = Paint()
-        ..color = KK.bark.withValues(alpha: 0.25)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeCap = StrokeCap.round;
-      final path = Path()..moveTo(cx, top.dy - 14);
-      for (var i = 1; i <= 4; i++) {
-        path.quadraticBezierTo(cx + (i.isOdd ? 18 : -18), top.dy - 14 - i * 18 + 9, cx, top.dy - 14 - i * 18);
-      }
-      canvas.drawPath(path, smoke);
-      return;
+    for (var i = 0; i < 7; i++) {
+      canvas.drawCircle(Offset(cake.left + 24 + i * (cake.width - 48) / 6, cake.top + 14), 6,
+          Paint()..color = _colors[i % 3].withValues(alpha: 0.7));
     }
-    // flame bends and shrinks while blowing
-    final h = 70 * (1 - 0.6 * progress);
-    final lean = 30 * flicker;
-    final flame = Path()
-      ..moveTo(cx, top.dy - 10)
-      ..quadraticBezierTo(cx - 26, top.dy - 10 - h * 0.4, cx + lean, top.dy - 10 - h)
-      ..quadraticBezierTo(cx + 26, top.dy - 10 - h * 0.4, cx, top.dy - 10);
-    canvas.drawPath(flame, Paint()..color = const Color(0xFFF2B35B).withValues(alpha: 0.85));
-    canvas.drawCircle(Offset(cx + lean * 0.3, top.dy - 10 - h * 0.3), math.max(6, 12 * (1 - progress)),
-        Paint()..color = const Color(0xFFFFE3A3));
+    final ch = size.height * 0.26;
+    final gap = size.width * 0.2;
+    for (var i = 0; i < candles; i++) {
+      final x = cx + (i - (candles - 1) / 2) * gap;
+      final candle = Rect.fromLTWH(x - 13, base - size.height * 0.11 - ch, 26, ch);
+      canvas.drawRRect(RRect.fromRectAndRadius(candle, const Radius.circular(8)), Paint()..color = _colors[i % 3]);
+      final top = Offset(x, candle.top);
+      canvas.drawLine(top, top.translate(0, -12), Paint()..color = KK.bark..strokeWidth = 3);
+      final isLit = i < lit;
+      if (!isLit) {
+        final smoke = Paint()
+          ..color = KK.bark.withValues(alpha: 0.25)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round;
+        final path = Path()..moveTo(x, top.dy - 14);
+        for (var k = 1; k <= 3; k++) {
+          path.quadraticBezierTo(x + (k.isOdd ? 14 : -14), top.dy - 14 - k * 16 + 8, x, top.dy - 14 - k * 16);
+        }
+        canvas.drawPath(path, smoke);
+        continue;
+      }
+      // The last lit candle is the one being blown: it bends and shrinks.
+      final active = i == lit - 1;
+      final p = active ? progress : 0.0;
+      final h = 62 * (1 - 0.6 * p);
+      final lean = active ? 26 * flicker : 0.0;
+      final flame = Path()
+        ..moveTo(x, top.dy - 10)
+        ..quadraticBezierTo(x - 22, top.dy - 10 - h * 0.4, x + lean, top.dy - 10 - h)
+        ..quadraticBezierTo(x + 22, top.dy - 10 - h * 0.4, x, top.dy - 10);
+      canvas.drawPath(flame, Paint()..color = const Color(0xFFF2B35B).withValues(alpha: 0.85));
+      canvas.drawCircle(Offset(x + lean * 0.3, top.dy - 10 - h * 0.3), math.max(5, 10 * (1 - p)),
+          Paint()..color = const Color(0xFFFFE3A3));
+    }
   }
 
   @override
   bool shouldRepaint(_CandlePainter old) =>
-      old.flicker != flicker || old.out != out || old.progress != progress;
+      old.flicker != flicker || old.lit != lit || old.progress != progress || old.candles != candles;
 }

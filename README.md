@@ -6,6 +6,10 @@ The product specification is the owner's Master Dossier: [docs/KembaraKecil_Mast
 
 ## What works now
 
+**Beta 1 (9 Dec 2026):** welcome screen with no password, "who is playing" picker, a dashboard themed by age band (0–2, 2–3, 4–5, 6+) that lists only that age's activities, appreciation tokens with a collection screen, confetti praise after each set, levelled sets (1, 2, 3 candles), and new activities: Lukis Ikut Titik, Pop Belon, Teka Bayang, Kad Memori, Pemburu Warna and Pemburu Bentuk. Narration in Bahasa Melayu uses ElevenLabs recordings when the `ELEVENLABS_API_KEY` secret is set in GitHub (optional variable `ELEVENLABS_VOICE_ID`), otherwise the phone's text-to-speech.
+
+Earlier foundation:
+
 - First run asks for the child's nickname and birth month (nothing else is stored).
 - Home screen with the 4 modules: 8 free activities and 16 Family Pass activities shown with a gold-leaf lock.
 - One-tap BM/EN switch (UR-01), parent gate with a maths question in words (UR-06), parent zone for language, child profile, Family Pass info and privacy.

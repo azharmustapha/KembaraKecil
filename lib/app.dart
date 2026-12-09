@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'core/constants/theme.dart';
 import 'core/services/app_state.dart';
 import 'features/home/home_screen.dart';
-import 'features/profile/profile_form.dart';
+import 'features/login/welcome_screen.dart';
+import 'features/profile/profile_picker.dart';
 
 class KembaraApp extends StatelessWidget {
   const KembaraApp({super.key, required this.state});
@@ -20,7 +21,11 @@ class KembaraApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: KK.theme(),
           locale: Locale(state.lang),
-          home: state.active == null ? const OnboardingScreen() : const HomeScreen(),
+          home: !state.signedIn
+              ? const WelcomeScreen()
+              : state.active == null
+                  ? const ProfilePickerScreen()
+                  : const HomeScreen(),
         ),
       ),
     );

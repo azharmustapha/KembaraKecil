@@ -1,8 +1,9 @@
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 import '../models/child_profile.dart';
+import '../models/rewards.dart';
 
-/// Offline storage on the phone only. Stores language and child profiles.
+/// Offline storage on the phone only. Stores language, child profiles and tokens.
 abstract class AppStorage {
   String get language;
   Future<void> setLanguage(String lang);
@@ -10,6 +11,8 @@ abstract class AppStorage {
   Future<void> setProfiles(List<ChildProfile> list);
   String? get activeProfileId;
   Future<void> setActiveProfileId(String? id);
+  RewardBook rewardsOf(String childId);
+  Future<void> setRewards(String childId, RewardBook book);
 }
 
 class HiveStorage implements AppStorage {
@@ -45,6 +48,11 @@ class HiveStorage implements AppStorage {
 
   @override
   Future<void> setActiveProfileId(String? id) => _box.put('active', id);
+
+  @override
+  RewardBook rewardsOf(String childId) => RewardBook.fromMap(_box.get('rewards_$childId'));
+  @override
+  Future<void> setRewards(String childId, RewardBook book) => _box.put('rewards_$childId', book.toMap());
 }
 
 /// In-memory storage for tests.
@@ -65,4 +73,10 @@ class MemoryStorage implements AppStorage {
   String? get activeProfileId => _active;
   @override
   Future<void> setActiveProfileId(String? id) async => _active = id;
+
+  final Map<String, Map<String, int>> _rewards = {};
+  @override
+  RewardBook rewardsOf(String childId) => RewardBook(_rewards[childId]);
+  @override
+  Future<void> setRewards(String childId, RewardBook book) async => _rewards[childId] = book.toMap();
 }

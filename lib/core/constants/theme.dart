@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/activities.dart';
+import '../models/age_band.dart';
+
 /// Low-stimulation earth tones (dossier phase 1): sage green, terracotta, warm sand.
 class KK {
   static const sage = Color(0xFF8DA47E);
@@ -12,6 +15,43 @@ class KK {
   static const night = Color(0xFF2E3A33);
 
   static const moduleColors = [Color(0xFFE9C9B4), Color(0xFFD9E3CF), Color(0xFFEBDDBF), Color(0xFFD5DEE0)];
+
+  /// Brighter pastel tile colours for the beta dashboard (owner asked for a
+  /// more attractive look, 9 Dec 2026). Still soft, no neon.
+  static const tileColors = {
+    ActivityModule.oralMotor: Color(0xFFFFD9C7),
+    ActivityModule.scavenger: Color(0xFFD6EDC9),
+    ActivityModule.grossMotor: Color(0xFFFFE8B0),
+    ActivityModule.play: Color(0xFFD3E4FF),
+    ActivityModule.calm: Color(0xFFE4DAF7),
+  };
+
+  static BandStyle band(AgeBand b) => switch (b) {
+        AgeBand.bayi => const BandStyle(
+            sky: [Color(0xFFFFF1E6), Color(0xFFFDE2E4)],
+            accent: Color(0xFFE8848C),
+            decor: ['🍼', '🧸', '☁️', '💗'],
+            tileHeight: 170,
+          ),
+        AgeBand.comel => const BandStyle(
+            sky: [Color(0xFFFFF6D6), Color(0xFFFFDFC4)],
+            accent: Color(0xFFEE7F5B),
+            decor: ['🌼', '🐝', '🦋', '☀️'],
+            tileHeight: 170,
+          ),
+        AgeBand.penjelajah => const BandStyle(
+            sky: [Color(0xFFE6F6E2), Color(0xFFC8EAD7)],
+            accent: Color(0xFF3B9372),
+            decor: ['🌿', '🐒', '🦜', '🍃'],
+            tileHeight: 160,
+          ),
+        AgeBand.pengembara => const BandStyle(
+            sky: [Color(0xFFE8E9FB), Color(0xFFD6D1F4)],
+            accent: Color(0xFF6A60C4),
+            decor: ['⭐', '🪐', '🌙', '☄️'],
+            tileHeight: 150,
+          ),
+      };
 
   static ThemeData theme() {
     final scheme = ColorScheme.fromSeed(
@@ -50,4 +90,13 @@ class KK {
       }),
     );
   }
+}
+
+/// Look of the dashboard for one age band.
+class BandStyle {
+  const BandStyle({required this.sky, required this.accent, required this.decor, required this.tileHeight});
+  final List<Color> sky;
+  final Color accent;
+  final List<String> decor;
+  final double tileHeight;
 }

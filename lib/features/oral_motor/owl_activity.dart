@@ -1,13 +1,18 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/theme.dart';
 import '../../core/models/activities.dart';
 import '../../core/services/app_state.dart';
 import '../../core/utils/level_detectors.dart';
+import '../../core/i18n/voice.dart';
 import '../../core/widgets/activity_frame.dart';
+import '../../core/widgets/celebration.dart';
 import 'mic_game.dart';
 
-/// Burung Hantu "Aaaaa": a steady "Aaa" for 1.5 s opens the sleepy owl's eyes.
+/// Burung Hantu "Aaaaa": three rounds with 1, 2, then 3 sleepy owls. A
+/// steady "Aaa" for 1.5 s wakes one owl.
 class OwlActivity extends StatefulWidget {
   const OwlActivity({super.key, required this.activity});
   final Activity activity;
@@ -18,6 +23,11 @@ class OwlActivity extends StatefulWidget {
 class _OwlActivityState extends State<OwlActivity> with MicGame {
   SustainedVoiceDetector? _detector;
   bool _spoke = false;
+  int _level = 1;
+  int _awake = 0;
+  Duration _quietUntil = Duration.zero;
+
+  int get _levels => widget.activity.levels;
 
   @override
   void didChangeDependencies() {
@@ -25,9 +35,7 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
     if (!_spoke) {
       _spoke = true;
       final app = AppScope.of(context);
-      app.audio.say(app.lang == 'en'
-          ? 'The owl is sleepy. Wake it up with a long Aaaaa!'
-          : 'Burung hantu mengantuk. Kejutkan dia dengan bunyi Aaaaa yang panjang!');
+      app.audio.say(V.owlIntro.of(app.lang));
     }
   }
 
@@ -36,36 +44,67 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
 
   @override
   void onLevel(double dbfs, Duration at) {
-    final won = _detector!.add(dbfs, at);
+    if (at < _quietUntil) return;
+    final woke = _detector!.add(dbfs, at);
     setState(() {});
-    if (won) {
-      setState(() => phase = MicPhase.won);
+    if (!woke) return;
+    _detector!.reset();
+    _quietUntil = at + const Duration(milliseconds: 700);
+    final app = AppScope.of(context);
+    setState(() => _awake++);
+    if (_awake < _level) {
+      app.audio.say(V.owlAwake.of(app.lang));
+      return;
+    }
+    setState(() => phase = MicPhase.won);
+    _roundDone();
+  }
+
+  Future<void> _roundDone() async {
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    if (_level < _levels) {
+      await celebrateLevel(context, nextLevel: _level + 1, levels: _levels);
+      if (!mounted) return;
       final app = AppScope.of(context);
-      app.audio.playOnce('assets/audio/ambient/chime.wav');
-      app.audio.say(app.lang == 'en' ? 'Hoo hoo! The owl is awake. Well done!' : 'Hu hu! Burung hantu sudah bangun. Hebat!');
+      setState(() {
+        _level++;
+        _awake = 0;
+        phase = MicPhase.playing;
+      });
+      app.audio.say((_level == 2 ? V.owl2 : V.owl3).of(app.lang));
+    } else {
+      await completeActivity(context, widget.activity, onAgain: _restart);
     }
   }
 
-  void _again() {
+  void _restart() {
     _detector?.reset();
-    setState(() => phase = MicPhase.playing);
+    final app = AppScope.of(context);
+    setState(() {
+      _level = 1;
+      _awake = 0;
+      phase = MicPhase.playing;
+    });
+    app.audio.say(V.owlIntro.of(app.lang));
   }
 
   @override
   Widget build(BuildContext context) {
     final s = AppScope.of(context).s;
-    final open = phase == MicPhase.won ? 1.0 : (_detector?.progress ?? 0);
+    final progress = phase == MicPhase.won ? 1.0 : (_detector?.progress ?? 0);
     return ActivityFrame(
       activity: widget.activity,
-      bottom: phase == MicPhase.won
-          ? BigBottomButton(label: s.again, icon: Icons.refresh_rounded, onPressed: _again)
-          : null,
       child: Column(
         children: [
+          LevelDots(level: _level, levels: _levels),
+          Text(s.level(_level, _levels), key: const Key('level-label')),
           Expanded(
             child: CustomPaint(
               key: const Key('owl'),
-              painter: _OwlPainter(open: open),
+              painter: _OwlPainter(
+                opens: [for (var i = 0; i < _level; i++) i < _awake ? 1.0 : (i == _awake ? progress : 0.0)],
+              ),
               child: const SizedBox.expand(),
             ),
           ),
@@ -74,7 +113,7 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
             const SizedBox(height: 8),
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: LinearProgressIndicator(value: open, minHeight: 14, color: KK.sageDark, backgroundColor: KK.sandDark),
+              child: LinearProgressIndicator(value: progress, minHeight: 14, color: KK.sageDark, backgroundColor: KK.sandDark),
             ),
           ],
           if (phase == MicPhase.won) Text(s.welldone, style: Theme.of(context).textTheme.headlineMedium),
@@ -87,18 +126,25 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
 }
 
 class _OwlPainter extends CustomPainter {
-  _OwlPainter({required this.open});
-  final double open;
+  _OwlPainter({required this.opens});
+  final List<double> opens;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height * 0.55);
-    final r = size.shortestSide * 0.32;
+    final n = opens.length;
+    final r = math.min(size.shortestSide * 0.32, size.width / (n * 2.2));
+    final y = size.height * 0.55;
     // branch
     canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromCenter(center: c.translate(0, r * 1.05), width: size.width * 0.9, height: 18), const Radius.circular(9)),
+      RRect.fromRectAndRadius(Rect.fromCenter(center: Offset(size.width / 2, y + r * 1.05), width: size.width * 0.95, height: 18), const Radius.circular(9)),
       Paint()..color = const Color(0xFF8A6E55),
     );
+    for (var i = 0; i < n; i++) {
+      _owl(canvas, Offset(size.width * (i + 0.5) / n, y), r, opens[i]);
+    }
+  }
+
+  void _owl(Canvas canvas, Offset c, double r, double open) {
     // body and ears
     final body = Paint()..color = const Color(0xFFB08D6E);
     canvas.drawOval(Rect.fromCenter(center: c, width: r * 1.7, height: r * 2.0), body);
@@ -126,13 +172,13 @@ class _OwlPainter extends CustomPainter {
     }
     // beak
     final beak = Path()
-      ..moveTo(c.dx - 10, c.dy - r * 0.05)
-      ..lineTo(c.dx + 10, c.dy - r * 0.05)
+      ..moveTo(c.dx - r * 0.1, c.dy - r * 0.05)
+      ..lineTo(c.dx + r * 0.1, c.dy - r * 0.05)
       ..lineTo(c.dx, c.dy + r * 0.15)
       ..close();
     canvas.drawPath(beak, Paint()..color = KK.terracotta);
   }
 
   @override
-  bool shouldRepaint(_OwlPainter old) => old.open != open;
+  bool shouldRepaint(_OwlPainter old) => old.opens.toString() != opens.toString();
 }

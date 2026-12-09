@@ -35,7 +35,7 @@ class ParentZoneScreen extends StatelessWidget {
           for (final p in app.profiles)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.child_care_rounded),
+              leading: Text(p.avatarEmoji, style: const TextStyle(fontSize: 28)),
               title: Text(p.nickname),
               subtitle: Text(s.ageLabel(p.ageInMonths(now))),
               trailing: app.profiles.length > 1
@@ -49,13 +49,13 @@ class ParentZoneScreen extends StatelessWidget {
                 isScrollControlled: true,
                 builder: (ctx) => Padding(
                   padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(ctx).viewInsets.bottom + 20),
-                  child: ProfileForm(onSaved: () => Navigator.of(ctx).pop()),
+                  child: SingleChildScrollView(child: ProfileForm(onSaved: () => Navigator.of(ctx).pop())),
                 ),
               ),
               child: Text(s.addChild),
             )
           else
-            Text(s.freeOneProfile),
+            Text(s.profileFull),
           const SizedBox(height: 28),
           Card(
             child: Padding(

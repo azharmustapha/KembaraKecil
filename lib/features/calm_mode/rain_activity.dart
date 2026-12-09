@@ -56,6 +56,8 @@ class _RainActivityState extends State<RainActivity> {
 
   void _finish() {
     _tick?.cancel();
+    // Bedtime: the token is given quietly, no confetti or praise.
+    AppScope.of(context).awardToken(widget.activity);
     setState(() {
       _playing = false;
       _over = true;

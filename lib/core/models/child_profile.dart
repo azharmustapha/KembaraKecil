@@ -1,16 +1,25 @@
-/// A child profile stores only a nickname and birth month (privacy rule in AGENTS.md).
+/// A child profile stores only a nickname, birth month and a cartoon avatar
+/// (privacy rule in AGENTS.md).
 class ChildProfile {
   const ChildProfile({
     required this.id,
     required this.nickname,
     required this.birthYear,
     required this.birthMonth,
+    this.avatar = 0,
   });
 
   final String id;
   final String nickname;
   final int birthYear;
   final int birthMonth; // 1..12
+  /// Index into [avatars].
+  final int avatar;
+
+  /// Animal avatars a child can pick. Emoji keep the APK small.
+  static const avatars = ['🐘', '🐯', '🐰', '🐼', '🦊', '🐢', '🐥', '🦄'];
+
+  String get avatarEmoji => avatars[avatar % avatars.length];
 
   /// First-release activities are for age 2 and up (owner decision, 9 Dec 2026).
   static const int firstReleaseMinMonths = 24;
@@ -27,6 +36,7 @@ class ChildProfile {
         'nickname': nickname,
         'birthYear': birthYear,
         'birthMonth': birthMonth,
+        'avatar': avatar,
       };
 
   /// Returns null for anything malformed, so bad stored data cannot crash the app.
@@ -36,6 +46,13 @@ class ChildProfile {
     final y = raw['birthYear'], m = raw['birthMonth'];
     if (id is! String || name is! String || y is! int || m is! int) return null;
     if (name.trim().isEmpty || m < 1 || m > 12 || y < 2000 || y > 2100) return null;
-    return ChildProfile(id: id, nickname: name.trim(), birthYear: y, birthMonth: m);
+    final av = raw['avatar'];
+    return ChildProfile(
+      id: id,
+      nickname: name.trim(),
+      birthYear: y,
+      birthMonth: m,
+      avatar: av is int && av >= 0 && av < avatars.length ? av : 0,
+    );
   }
 }

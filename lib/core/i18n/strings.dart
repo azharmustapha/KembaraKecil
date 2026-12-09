@@ -45,6 +45,41 @@ class S {
   String get rainOver => en ? 'The rain has stopped. Sleep tight.' : 'Hujan sudah berhenti. Selamat tidur.';
   String get stop => en ? 'Stop' : 'Berhenti';
 
+  // Sign-in (beta 1: no accounts yet)
+  String get betaLabel => en ? 'Beta 1' : 'Versi Beta 1';
+  String get welcomeTitle => en ? 'Little Explorer' : 'Kembara Kecil';
+  String get welcomeSub => en ? "Let's touch, listen, move and play together!" : 'Jom sentuh, dengar, bergerak dan main bersama!';
+  String get signIn => en ? "Let's go!" : 'Jom Masuk!';
+  String get signInNote => en ? 'No password needed in this beta.' : 'Tiada kata laluan diperlukan dalam versi beta ini.';
+  String get whoPlays => en ? 'Who is playing today?' : 'Siapa nak main hari ini?';
+  String get switchChild => en ? 'Switch child' : 'Tukar anak';
+  String get signOut => en ? 'Sign out' : 'Keluar';
+  String get pickAvatar => en ? 'Pick a character' : 'Pilih watak';
+  String get profileFull => en ? 'This beta allows up to 3 children.' : 'Versi beta ini membenarkan sehingga 3 anak.';
+
+  // Dashboard and tokens
+  String get myTokens => en ? 'My badge collection' : 'Koleksi Lencana Saya';
+  String get seeAll => en ? 'See all' : 'Lihat semua';
+  String get noTokens => en ? 'Finish an activity to win your first badge!' : 'Habiskan satu aktiviti untuk dapat lencana pertama!';
+  String nextMilestone(int left, String name) =>
+      en ? '$left more to win $name!' : 'Lagi $left aktiviti untuk dapat $name!';
+  String tokenCount(int n) => en ? '$n badges' : '$n lencana';
+  String get comingSoon => en ? 'Coming soon' : 'Akan datang';
+  String levels(int n) => en ? '$n levels' : '$n tahap';
+  String level(int n, int of) => en ? 'Level $n of $of' : 'Tahap $n daripada $of';
+  String get newToken => en ? 'New badge!' : 'Lencana baharu!';
+  String get toDashboard => en ? 'Back to dashboard' : 'Ke dashboard';
+  String get collected => en ? 'Collected' : 'Dikumpul';
+  String get notYet => en ? 'Not yet' : 'Belum';
+  String get milestonesTitle => en ? 'Special badges' : 'Lencana istimewa';
+  String needActivities(int n) => en ? 'Finish $n activities' : 'Habiskan $n aktiviti';
+
+  // Draw & think
+  String get traceNow => en ? 'Follow the dots with your finger' : 'Ikut titik dengan jari';
+  String popped(int n, int of) => en ? '$n of $of popped' : '$n daripada $of pecah';
+  String get whoseShadow => en ? 'Whose shadow is this?' : 'Bayang siapa ini?';
+  String get findPairs => en ? 'Find the pairs' : 'Cari pasangan';
+
   // Profiles
   String get newProfile => en ? 'Who is playing?' : 'Siapa yang bermain?';
   String get nickname => en ? "Child's nickname" : 'Nama panggilan anak';
