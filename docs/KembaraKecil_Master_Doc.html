@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <title>KembaraKecil (Little Steps Co-Play) - Master Dossier</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 9pt;
+        color: #718096;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2D3748;
+      background-color: #FFFFFF;
+      line-height: 1.6;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Nunito', sans-serif;
+      color: #234E52;
+      page-break-after: avoid;
+    }
+
+    h1 {
+      font-size: 22pt;
+      font-weight: 800;
+      border-bottom: 2px solid #319795;
+      padding-bottom: 6px;
+      margin-top: 24pt;
+      margin-bottom: 12pt;
+    }
+
+    h2 {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #285E61;
+      border-left: 4px solid #DD6B20;
+      padding-left: 10px;
+      margin-top: 18pt;
+      margin-bottom: 8pt;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #2C7A7B;
+      margin-top: 12pt;
+      margin-bottom: 4pt;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 8pt;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-top: 0;
+      margin-bottom: 10pt;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4pt;
+    }
+
+    .cover-page {
+      page-break-after: always;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      border: 8px double #CBD5E0;
+      background: #F7FAFC;
+    }
+
+    .cover-badge {
+      background-color: #DD6B20;
+      color: white;
+      font-size: 10pt;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-size: 32pt;
+      font-weight: 800;
+      color: #234E52;
+      line-height: 1.15;
+      margin: 0 0 10px 0;
+      border: none;
+      padding: 0;
+    }
+
+    .cover-subtitle {
+      font-size: 15pt;
+      color: #4A5568;
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+
+    .cover-meta {
+      margin-top: auto;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 20px;
+      width: 100%;
+      font-size: 9.5pt;
+      color: #718096;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12pt 0;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+
+    table, th, td {
+      border: 1px solid #E2E8F0;
+    }
+
+    th {
+      background-color: #E6FFFA;
+      color: #234E52;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+    }
+
+    td {
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) {
+      background-color: #F7FAFC;
+    }
+
+    .badge-free {
+      background-color: #ED8936;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8pt;
+      font-weight: bold;
+    }
+
+    .badge-premium {
+      background-color: #319795;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 8pt;
+      font-weight: bold;
+    }
+
+    pre, code {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #EDF2F7;
+      border-radius: 4px;
+    }
+
+    code {
+      padding: 2px 4px;
+      font-size: 9pt;
+      color: #C53030;
+    }
+
+    pre {
+      padding: 12px;
+      font-size: 8.5pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      border: 1px solid #E2E8F0;
+      page-break-inside: avoid;
+    }
+
+    .callout {
+      background-color: #FFFAF0;
+      border-left: 4px solid #DD6B20;
+      padding: 10px 14px;
+      margin: 12pt 0;
+      border-radius: 0 4px 4px 0;
+      font-size: 9.5pt;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MUKA DEPAN (COVER PAGE) -->
+  <div class="cover-page">
+    <div class="cover-badge">Dokumen Rasmi Spesifikasi Produk</div>
+    <div class="cover-title">KembaraKecil<br><span style="font-size: 22pt; color: #319795;">Little Steps Co-Play</span></div>
+    <div class="cover-subtitle">Dossier Komprehensif: BRD, URS, Seni Bina Sistem & Pelan Pembangunan</div>
+    
+    <div class="callout" style="width: 90%;">
+      <strong>Prinsip Utama:</strong> Screen-Lite Phygital Co-Play untuk Kanak-kanak 2+ Tahun & Ibu Bapa Moden di Malaysia. Mengurangkan ketagihan skrin melalui stimulasi audio-deria, interaksi dua hala, dan pergerakan fizikal alam nyata.
+    </div>
+
+    <div class="cover-meta">
+      <table style="border: none; margin: 0; background: transparent;">
+        <tr style="border: none; background: transparent;"><td style="border: none; padding: 2px 0;"><strong>Versi:</strong> 1.1 (Semakan Penuh)</td><td style="border: none; padding: 2px 0;"><strong>Tarikh:</strong> Oktober 2026</td></tr>
+        <tr style="border: none; background: transparent;"><td style="border: none; padding: 2px 0;"><strong>Model Akses:</strong> Value-Driven Freemium</td><td style="border: none; padding: 2px 0;"><strong>Status:</strong> Diluluskan untuk Pembangunan</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- BAHAGIAN 1: BRD -->
+  <h1>1. Business Requirements Document (BRD)</h1>
+  <p><strong>Kod Projek:</strong> KBK-2026 &nbsp;|&nbsp; <strong>Versi:</strong> 1.1</p>
+
+  <h2>1.1 Pernyataan Masalah & Analisis Pasaran</h2>
+  <p>Lambakan aplikasi kanak-kanak di pasaran tempatan mengulangi format klise: memindahkan kad imbas statik ke skrin atau membanjiri deria anak dengan animasi berbingkai tinggi dan warna neon berlebihan (ala <em>Cocomelon</em>). Ini mencetuskan keletihan saraf (<em>sensory overload</em>), pergaduhan skrin (<em>tantrum</em>), dan menyumbang kepada masalah lewat pertuturan (<em>speech delay</em>).</p>
+  <p>KembaraKecil hadir sebagai pemangkin <em>Screen-Lite Phygital Bridge</em> di mana peranti pintar bertindak sebagai fasilitator audio latar. Skrin dipadamkan secara automatik (<em>Screen-Sleep</em>) untuk memaksa perhatian anak beralih kepada sentuhan, deria rasa, dan interaksi nyata bersama ibu bapa.</p>
+
+  <h2>1.2 Objektif Perniagaan & KPI</h2>
+  <ul>
+    <li><strong>Nisbah Penggunaan Skrin Malap:</strong> Minimum 75% daripada keseluruhan masa sesi penggunaan berlaku dalam keadaan skrin terpadam atau malap.</li>
+    <li><strong>Kadar Penukaran Pelan Berbayar:</strong> Menukarkan sekurang-kurangnya 5.5% pengguna aktif percuma kepada pelan tahunan/bulanan <em>Family Pass</em> dalam tempoh 14 hari pertama.</li>
+    <li><strong>Kadar Pengekalan Pengguna (Day-30 Retention):</strong> Mencapai kadar melebihi 42% melalui amalan rutin waktu tidur dan modul penenang tantrum harian.</li>
+    <li><strong>Penerimaan Komuniti:</strong> Mencapai 15,000 pengguna aktif bulanan (MAU) di Malaysia dalam tempoh 6 bulan pasca-pelancaran.</li>
+  </ul>
+
+  <h2>1.3 Model Perniagaan & Struktur Penetapan Harga</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Pelan Akses</th>
+        <th>Struktur Harga</th>
+        <th>Ciri-Ciri & Nilai Teras</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pelan Asas (Percuma)</strong></td>
+        <td>RM 0.00 (Kekal Percuma)</td>
+        <td>
+          <ul>
+            <li>8 aktiviti teras tetap (2 bagi setiap modul).</li>
+            <li>1 aktiviti putaran harian percuma (<em>Daily Surprise</em>).</li>
+            <li>1 profil anak; penentukuran asas mikrofon.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Kembara Family Pass (Bulanan)</strong></td>
+        <td>RM 14.90 / bulan<br><small>(Percubaan percuma 7 hari)</small></td>
+        <td>
+          <ul>
+            <li>Akses tanpa had ke 100+ modul aktiviti penuh.</li>
+            <li>Kemas kini 3 aktiviti baharu setiap minggu (OTA).</li>
+            <li>Papan pemuka perkembangan sensori mingguan.</li>
+            <li>Mod muat turun luar talian tanpa had.</li>
+            <li>Sehingga 3 profil anak mengikut peringkat umur.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Kembara Family Pass (Tahunan)</strong></td>
+        <td>RM 99.00 / tahun<br><small>(Bersamaan RM8.25/bln - Jimat 45%)</small></td>
+        <td>Semua manfaat pelan bulanan ditambah akses percuma ke bengkel audio keibubapaan suku tahunan bersama pakar terapi carakerja.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <!-- BAHAGIAN 2: URS -->
+  <h1>2. User Requirements Specification (URS)</h1>
+
+  <h2>2.1 Matriks Aktiviti Lengkap: Percuma vs Premium</h2>
+
+  <h3>Modul 1: Oral-Motor & Speech Ignition (Latihan Otot Mulut & Tiupan)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tahap</th>
+        <th>Aktiviti & Senario</th>
+        <th>Mekanik & Faedah Perkembangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Tiup Lilin Hari Jadi</strong></td>
+        <td>Hembusan pendek bertenaga ke mikrofon untuk padamkan lilin cat air. Melatih otot bibir asas.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Burung Hantu ("Aaaaa")</strong></td>
+        <td>Bunyikan vokal "Aaa" berterusan selama 1.5 saat untuk buka mata burung hantu. Melatih kestabilan pita suara.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Layar Bot Nelayan</strong></td>
+        <td>Hembusan nafas panjang dan perlahan untuk kawal kelajuan bot merentasi sungai tanpa melanggar batu.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Kereta Api ("Chuk-Chuk-Poo-Poo")</strong></td>
+        <td>Meniru sebutan bunyi konsonan bilabial dan plosif untuk menggerakkan gerabak melepasi terowong.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Panggilan Haiwan ("Moooo", "Sssss")</strong></td>
+        <td>Latihan artikulasi fonem khusus untuk memperkuat bibir dan lidah bagi mengatasi isu pelat dan lewat bahasa.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Monyet Panjat Pokok</strong></td>
+        <td>Modulasi nada: nada tinggi menaikkan monyet ke dahan; nada rendah menurunkannya ke tanah.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Modul 2: Pemburu Deria Fizikal (Home Sensory Scavenger Hunt)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tahap</th>
+        <th>Aktiviti & Senario</th>
+        <th>Mekanik & Faedah Perkembangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Sentuhan Kapas Lembut</strong></td>
+        <td>Mencari fabrik gebu/bantal di rumah dan menekap pada pipi ibu bapa. Latihan taktil lembut.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Logam Sejuk Dapur</strong></td>
+        <td>Mencari sudu makan besi dan merasai perbezaan suhunya pada kulit tangan.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Sudu Sejuk vs Tuala Suam</strong></td>
+        <td>Eksplorasi perbezaan haba serentak menggunakan barangan domestik harian.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Buku Berat vs Tisu Ringan</strong></td>
+        <td>Latihan deria proprioseptif menimbang dua objek berlainan jisim di kedua-dua belah tangan.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Bunyi Sudu Kayu vs Periuk Besi</strong></td>
+        <td>Diskriminasi audio: mengetuk dua permukaan berlainan dan mendengar resonans gema.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Span Kasar vs Daun Licin</strong></td>
+        <td>Meneroka tekstur bergeseran tinggi berbanding permukaan licin tanpa geseran.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Modul 3: Gerak Haiwan Bersama (Gross Motor Co-Play)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tahap</th>
+        <th>Aktiviti & Senario</th>
+        <th>Mekanik & Faedah Perkembangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Lompat Katak Kolam</strong></td>
+        <td>Melompat mencangkuk selama 3 minit mengikut rentak bunyi air. Latihan otot kaki & imbangan.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Bangau Satu Kaki</strong></td>
+        <td>Mengangkat satu kaki selama 3 saat bersama penjaga untuk membina kestabilan vestibular.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Langkah Gajah Belum</strong></td>
+        <td>Berjalan berimpak tinggi dengan hayunan tangan berat untuk input sensori sendi otot besar.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Jambatan Manusia Ibu/Ayah</strong></td>
+        <td>Ibu bapa membentuk jambatan; anak merangkak di bawahnya. Mengukuhkan keakraban emosi fizikal.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Lantai Pasir Jerlus</strong></td>
+        <td>Anak dan penjaga hanya boleh bergerak dengan memijak di atas susunan bantal atau tuala.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Kayuhan Sampan Ombak</strong></td>
+        <td>Duduk berhadapan, berpaut tangan, dan menghayun badan mengikut rentak lagu rakyat dwi-bahasa.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Modul 4: Ritma Bertenang & Peralihan Tidur (Anti-Tantrum & Bedtime)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Tahap</th>
+        <th>Aktiviti & Senario</th>
+        <th>Mekanik & Faedah Perkembangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Nafas Hidu Bunga, Tiup Sup</strong></td>
+        <td>Visual daun mengembang (tarik nafas 3s) dan mengecil (hembus 4s) bagi menstabilkan degupan jantung.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-free">Percuma</span></td>
+        <td><strong>Hujan Atap Zink (Had 5 Minit)</strong></td>
+        <td>Skap bunyi titisan hujan ambien dengan pemasa automatik tamat 5 minit.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Pelukan Beruang Ais Kutub</strong></td>
+        <td>Panduan audio untuk ibu bapa memberikan dakapan selamat bertekanan stabil (<em>deep touch pressure</em>).</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Goncang & Beku (Anti-Tantrum)</strong></td>
+        <td>Menggoncang badan untuk melepaskan hormon adrenalin tantrum, kemudian menjadi patung ais tenang.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Skap Alam Rimba Royal Belum</strong></td>
+        <td>Audio 60 bpm tanpa had masa berasaskan desiran angin malam dan cengkerik hutan tropika.</td>
+      </tr>
+      <tr>
+        <td><span class="badge-premium">Premium</span></td>
+        <td><strong>Dongeng Tidur "Audio Sahaja"</strong></td>
+        <td>Siri cerita 12 minit dengan tempo suara narator yang beransur perlahan sehingga anak terlelap.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>2.2 Keperluan Fungsian Pengguna (UR-01 hingga UR-10)</h2>
+  <ul>
+    <li><strong>UR-01 (Profil & Pilihan Bahasa):</strong> Pertukaran serta-merta antara Bahasa Melayu dan English dengan 1 ketukan pada skrin utama tanpa memerlukan muat turun semula.</li>
+    <li><strong>UR-02 (Pengesanan Mikrofon On-Device):</strong> Mengesan intensiti hembusan nafas dan ketahanan vokal pada latensi bawah 150 ms secara tempatan tanpa menyimpan data suara.</li>
+    <li><strong>UR-03 (Skrin Malap Automatik):</strong> Kecerahan skrin berkurang sehingga 85% selepas 10 saat tanpa input sentuhan semasa fasa aktiviti fizikal bermula.</li>
+    <li><strong>UR-04 (Misi Satu Sentuhan):</strong> Butang "Dah Jumpa!" bersaiz besar diletakkan pada zon bawah peranti bagi kemudahan operasi sebelah tangan oleh ibu bapa.</li>
+    <li><strong>UR-05 (Anti-Tantrum & Pemasa Tidur):</strong> Pemasa henti audio automatik (5, 15, 30 minit) dengan ciri rendahan kelantangan perlahan (<em>fade-out</em> 60 saat).</li>
+    <li><strong>UR-06 (Pintu Keselamatan Ibu Bapa):</strong> Laluan ke zon langganan dan tetapan dikunci dengan soalan matematik rawak berasaskan teks.</li>
+    <li><strong>UR-07 (Gerbang Bayaran Tempatan):</strong> Menyokong Google Play, Apple IAP, Touch 'n Go eWallet, dan portal web DuitNow/FPX secara telus.</li>
+    <li><strong>UR-08 (Kunci Kandungan Berhemah):</strong> Modul premium ditandakan dengan lencana daun emas lembut berserta pratonton audio 10 saat tanpa iklan video mengejut.</li>
+    <li><strong>UR-09 (Papan Pemuka Sensori):</strong> Memaparkan graf radar 4 domain deria dan cadangan aktiviti pintar mengikut perkembangan mingguan anak.</li>
+    <li><strong>UR-10 (Muat Turun Berkelompok):</strong> Membolehkan muat turun pek aktiviti bersaiz padat (&lt;50 MB per pek) untuk perjalanan tanpa sambungan internet.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- BAHAGIAN 3: README.MD -->
+  <h1>3. Panduan Sistem & Spesifikasi Teknikal (README.md)</h1>
+
+  <h2>3.1 Seni Bina Teknologi (Tech Stack)</h2>
+  <ul>
+    <li><strong>Aplikasi Mudah Alih:</strong> Flutter SDK (v3.24+ / Dart 3.5+) untuk pengedaran Android dan iOS.</li>
+    <li><strong>Pangkalan Data & Awan:</strong> Supabase (PostgreSQL, Row Level Security, Edge Functions).</li>
+    <li><strong>Enjin Audio & Isyarat Mikrofon:</strong> Pustaka <code>record</code> dan <code>just_audio</code> untuk pemprosesan desibel masa nyata dan main balik audio serentak.</li>
+    <li><strong>Pengurusan Langganan:</strong> RevenueCat SDK bersepadu dengan StoreKit & Google Play Billing.</li>
+    <li><strong>Storan Luar Talian:</strong> <code>hive_flutter</code> untuk penyimpanan profil dan cache fail aktiviti disulitkan.</li>
+  </ul>
+
+  <h2>3.2 Susunan Direktori Projek</h2>
+  <pre>
+kembarakecil/
+├── assets/
+│   ├── audio/
+│   │   ├── bm/            # Fail suara narator Bahasa Melayu
+│   │   ├── en/            # Fail suara narator English
+│   │   └── ambient/       # Skap bunyi persekitaran (hujan, rimba, ombak)
+│   ├── images/            # Ilustrasi vektor cat air bertona bumi
+│   └── fonts/             # Tipografi bulat mesra mata (Nunito/Quicksand)
+├── lib/
+│   ├── core/
+│   │   ├── constants/     # Skema warna, tema, pemalar decibel
+│   │   ├── services/      # AudioService, MicListener, StorageService
+│   │   └── utils/         # Algoritma pemprosesan audio & penapis hingar
+│   ├── features/
+│   │   ├── oral_motor/    # Antara muka & logik tiupan mikrofon
+│   │   ├── scavenger/     # Kad giliran cabaran deria rumah
+│   │   ├── gross_motor/   # Rutin audio senaman fizikal
+│   │   ├── calm_mode/     # Visual pernafasan & skap bunyi tidur
+│   │   ├── parent_zone/   # Pintu keselamatan matematik & radar sensori
+│   │   └── paywall/       # Antara muka langganan Family Pass & status IAP
+│   └── main.dart
+├── test/                  # Ujian unit pengesanan mikrofon & logik paywall
+├── pubspec.yaml
+└── README.md
+  </pre>
+
+  <h2>3.3 Langkah Pemasangan & Persediaan</h2>
+  <ol>
+    <li>Klon repositori rasmi: <code>git clone https://github.com/organization/kembarakecil.git</code></li>
+    <li>Muat turun pakej bergantung: <code>flutter pub get</code></li>
+    <li>Sediakan pembolehubah persekitaran pada fail <code>.env</code> dengan pautan Supabase dan kekunci API RevenueCat.</li>
+    <li>Jalankan aplikasi pada peranti ujian fizikal: <code>flutter run</code></li>
+  </ol>
+
+  <div class="page-break"></div>
+
+  <!-- BAHAGIAN 4: TODO.MD -->
+  <h1>4. Pelan Tindakan & Peta Hala Tuju (TODO.md)</h1>
+
+  <h2>Fasa 1: Asas Sistem & Reka Bentuk UI Rendah Rangsangan (Minggu 1 - 3)</h2>
+  <ul>
+    <li>[ ] Inisialisasi projek Flutter (Clean Architecture) dan konfigurasi linter kod.</li>
+    <li>[ ] Persediaan skema PostgreSQL Supabase bagi profil dan pendedahan sensori.</li>
+    <li>[ ] Pembinaan palet tema tona bumi (*sage green, terracotta, warm sand*).</li>
+    <li>[ ] Pembangunan komponen *Screen-Sleep* dengan keupayaan malap automatik selepas 10 saat.</li>
+  </ul>
+
+  <h2>Fasa 2: Enjin Audio & Pembangunan 4 Modul Teras (Minggu 4 - 8)</h2>
+  <ul>
+    <li>[ ] Pembangunan `MicService` untuk menganalisis desibel tiupan angin dan penapis bunyi bising.</li>
+    <li>[ ] Modul Oral-Motor: Integrasi mekanik bot layar dan sebutan vokal "Aaa".</li>
+    <li>[ ] Modul Scavenger Hunt: Pengaturcaraan senario carian objek rumah dan butang pengesahan satu sentuhan.</li>
+    <li>[ ] Modul Gerak Haiwan: Pemain audio narasi bersiri dengan muzik santai tradisional.</li>
+    <li>[ ] Modul Ritma Bertenang: Panduan nafas daun "Hidu Bunga, Tiup Sup" dan pemain skap tidur bertempoh.</li>
+  </ul>
+
+  <h2>Fasa 3: Pintu Keselamatan, Penjejak Sensori & Sistem Bayaran (Minggu 9 - 11)</h2>
+  <ul>
+    <li>[ ] Pintu Ibu Bapa: Perlindungan kata laluan matematik berasaskan teks.</li>
+    <li>[ ] Papan Pemuka Sensori: Visualisasi carta radar pendedahan 4 domain mingguan.</li>
+    <li>[ ] Integrasi RevenueCat SDK untuk pembelian Google Play & Apple IAP.</li>
+    <li>[ ] Penyediaan gerbang pembayaran web FPX/DuitNow bagi langganan terus.</li>
+    <li>[ ] Mod Muat Turun Luar Talian: Sistem muat turun berkelompok aktiviti berkapasiti &lt;50 MB.</li>
+  </ul>
+
+  <h2>Fasa 4: Penentukuran Perkakasan, Ujian Beta & Pematuhan (Minggu 12 - 14)</h2>
+  <ul>
+    <li>[ ] Penentukuran mikrofon pada pelbagai model telefon bajet dan mercu di Malaysia.</li>
+    <li>[ ] Ujian beta tertutup bersama 25 keluarga sasaran (kanak-kanak umur 2–4 tahun).</li>
+    <li>[ ] Semakan audit privasi kendiri selaras polisi Google Families dan Apple Kids Category.</li>
+  </ul>
+
+  <h2>Fasa 5: Pelancaran & Pasca-Pelancaran (Minggu 15+)</h2>
+  <ul>
+    <li>[ ] Pelancaran rasmi di Google Play Store dan Apple App Store.</li>
+    <li>[ ] Kempen pemasaran kesedaran keibubapaan "Kurang Skrin, Lebih Sentuhan".</li>
+    <li>[ ] Kemas kini kandungan berterusan (3 aktiviti baharu setiap minggu melalui awan).</li>
+  </ul>
+
+</body>
+</html>
