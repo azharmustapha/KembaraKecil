@@ -58,7 +58,7 @@ class _CandleActivityState extends State<CandleActivity> with MicGame {
       _flicker = 0;
     });
     if (_lit > 0) {
-      app.audio.say(V.candleOut.of(app.lang));
+      sayMuted(V.candleOut.of(app.lang));
       return;
     }
     setState(() => phase = MicPhase.won);
@@ -77,7 +77,8 @@ class _CandleActivityState extends State<CandleActivity> with MicGame {
         _lit = _level;
         phase = MicPhase.playing;
       });
-      app.audio.say((_level == 2 ? V.candle2 : V.candle3).of(app.lang));
+      _detector?.reset();
+      sayMuted((_level == 2 ? V.candle2 : V.candle3).of(app.lang));
     } else {
       await completeActivity(context, widget.activity, onAgain: _restart);
     }
@@ -92,7 +93,7 @@ class _CandleActivityState extends State<CandleActivity> with MicGame {
       _flicker = 0;
       phase = MicPhase.playing;
     });
-    app.audio.say(V.candleIntro.of(app.lang));
+    sayMuted(V.candleIntro.of(app.lang));
   }
 
   @override

@@ -53,7 +53,7 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
     final app = AppScope.of(context);
     setState(() => _awake++);
     if (_awake < _level) {
-      app.audio.say(V.owlAwake.of(app.lang));
+      sayMuted(V.owlAwake.of(app.lang));
       return;
     }
     setState(() => phase = MicPhase.won);
@@ -72,7 +72,8 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
         _awake = 0;
         phase = MicPhase.playing;
       });
-      app.audio.say((_level == 2 ? V.owl2 : V.owl3).of(app.lang));
+      _detector?.reset();
+      sayMuted((_level == 2 ? V.owl2 : V.owl3).of(app.lang));
     } else {
       await completeActivity(context, widget.activity, onAgain: _restart);
     }
@@ -86,7 +87,7 @@ class _OwlActivityState extends State<OwlActivity> with MicGame {
       _awake = 0;
       phase = MicPhase.playing;
     });
-    app.audio.say(V.owlIntro.of(app.lang));
+    sayMuted(V.owlIntro.of(app.lang));
   }
 
   @override

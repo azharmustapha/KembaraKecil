@@ -10,6 +10,10 @@ abstract class MicListener {
   Future<bool> requestPermission();
   Future<Stream<double>> start();
   Future<void> stop();
+
+  /// Restarts listening if the phone paused it (for example when another
+  /// sound took the audio focus).
+  Future<void> resume();
 }
 
 class DeviceMicListener implements MicListener {
@@ -28,11 +32,21 @@ class DeviceMicListener implements MicListener {
       echoCancel: false,
       noiseSuppress: false,
       autoGain: false,
+      // Our own chime, praise and narrator must not pause the microphone.
+      // With the default (pause) the mic stopped for good after level 1.
+      audioInterruption: AudioInterruptionMode.none,
     ));
     _drain = pcm.listen((_) {}); // discard samples immediately
     return _rec
         .onAmplitudeChanged(const Duration(milliseconds: 50))
         .map((a) => a.current);
+  }
+
+  @override
+  Future<void> resume() async {
+    try {
+      if (await _rec.isPaused()) await _rec.resume();
+    } catch (_) {}
   }
 
   @override

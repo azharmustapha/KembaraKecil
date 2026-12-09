@@ -110,6 +110,7 @@ void main() {
     Future<void> puffs(int n) async {
       for (var i = 0; i < n; i++) {
         await feed(tester, mic, -10, 14); // a strong puff
+        await tester.pump(const Duration(milliseconds: 400)); // "Fuhh!" ends
         await feed(tester, mic, -50, 14); // breath in, past the quiet gap
       }
       await tester.pump(const Duration(milliseconds: 800));
@@ -128,6 +129,7 @@ void main() {
     await tester.tap(find.byKey(const Key('celebrate-next')));
     await tester.pumpAndSettle();
     expect(find.text('Tahap 3 daripada 3'), findsOneWidget);
+    expect(mic.resumed, greaterThanOrEqualTo(2), reason: 'the mic is resumed after each level line');
 
     await puffs(3);
     expect(find.text('Lencana Kek Hari Jadi'), findsOneWidget);

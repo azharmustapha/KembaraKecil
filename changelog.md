@@ -4,6 +4,9 @@ Completed changes to KembaraKecil. Planned work is in [todo.md](todo.md). No ver
 
 ## Unreleased
 
+### Fixed — 2026-12-09 (Beta 1, build 4)
+- Tiup Lilin and Burung Hantu stopped hearing the child after level 1 on a real phone: the chime and narrator took the audio focus and the recorder paused for good. The microphone now ignores audio-focus changes, is resumed after each level line, and is not counted while the narrator speaks (so the phone's own speaker cannot blow a candle).
+
 ### Added — 2026-12-09 (Beta 1)
 - Welcome screen with a "Jom Masuk!" button (no password or account yet), then "Siapa nak main hari ini?" with each child's avatar. Up to 3 child profiles in the beta.
 - Dashboard by age band: Taman Bayi (0–2), Taman Si Comel (2–3), Hutan Penjelajah (4–5), Angkasa Pengembara (6+), each with its own colours. Only activities for the child's age are listed; Family Pass activities sit under "Akan datang".

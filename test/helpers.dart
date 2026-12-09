@@ -17,6 +17,9 @@ class FakeMic implements MicListener {
   Future<Stream<double>> start() async => controller.stream;
   @override
   Future<void> stop() async => stopped = true;
+  int resumed = 0;
+  @override
+  Future<void> resume() async => resumed++;
 }
 
 /// Today in tests is 9 Dec 2026. A child born March 2023 is 3 (band 2–3).
